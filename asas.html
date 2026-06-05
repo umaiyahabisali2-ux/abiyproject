@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamers Zone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#000;
+    color:white;
+    overflow-x:hidden;
+}
+
+.navbar{
+    width:100%;
+    background:#111;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:#00c3ff;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+#menu-toggle{
+    display:none;
+}
+
+.menu-icon{
+    display:none;
+    font-size:30px;
+    color:white;
+    cursor:pointer;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+}
+
+.foto-toko{
+    width:100%;
+    height:420px;
+    overflow:hidden;
+}
+
+.foto-toko img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.featured-title{
+    padding:40px 40px 0;
+    color:#00c3ff;
+    font-size:32px;
+}
+
+.product-container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    padding:40px;
+}
+
+.card{
+    background:#111;
+    border-radius:18px;
+    padding:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+
+.card img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.card h3{
+    margin-top:12px;
+    font-size:22px;
+}
+
+.rating{
+    margin:8px 0;
+    color:gold;
+}
+
+.price{
+    color:#00c3ff;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+button{
+    background:#111;
+    color:white;
+    border:1px solid #00c3ff;
+    padding:10px 22px;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00c3ff;
+    color:black;
+}
+
+.detail-product{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    z-index:2000;
+    overflow:auto;
+    padding:40px;
+}
+
+.detail-product:target{
+    display:block;
+}
+
+.detail-container{
+    max-width:1000px;
+    margin:auto;
+    background:#111;
+    border-radius:20px;
+    padding:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    align-items:center;
+}
+
+.detail-image{
+    flex:1;
+    min-width:300px;
+}
+
+.detail-image img{
+    width:100%;
+    border-radius:15px;
+}
+
+.detail-content{
+    flex:1;
+    min-width:300px;
+}
+
+.detail-content h2{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.detail-price{
+    font-size:28px;
+    color:#00c3ff;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.detail-content p{
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.detail-content ul{
+    padding-left:20px;
+    margin-bottom:20px;
+}
+
+.detail-content ul li{
+    margin-bottom:10px;
+}
+
+.buy-btn,
+.back-btn{
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    margin-right:10px;
+}
+
+.buy-btn{
+    background:#00c3ff;
+    color:black;
+}
+
+.back-btn{
+    background:red;
+}
+
+.slider{
+    width:100%;
+    height:500px;
+    overflow:hidden;
+    position:relative;
+    background:#000;
+    margin-top:30px;
+    
+}
+
+.slider input{
+    display:none;
+}
+
+.slides{
+    display:flex;
+    width:300%;
+    height:100%;
+    transition:0.6s ease-in-out;
+}
+
+.slide{
+    width:100%;
+    flex-shrink:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.slide img{
+    width:100%;
+    height:500px;
+    object-fit:contain;
+    transition:0.5s;
+    filter:brightness(75%);
+}
+
+.slide:hover img{
+    transform:scale(1.03);
+}
+
+.slide::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.15));
+}
+
+
+
+#slide1:checked ~ .slides{
+    margin-left:0;
+}
+
+#slide2:checked ~ .slides{
+    margin-left:0;
+}
+
+#slide3:checked ~ .slides{
+    margin-left:0;
+}
+
+.navigation{
+    position:absolute;
+    width:100%;
+    bottom:25px;
+    display:flex;
+    justify-content:center;
+    gap:14px;
+}
+
+.navigation label{
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:white;
+    cursor:pointer;
+    transition:0.3s;
+    border:2px solid transparent;
+}
+
+.navigation label:hover{
+    transform:scale(1.2);
+}
+
+#slide1:checked ~ .navigation label:nth-child(1),
+#slide2:checked ~ .navigation label:nth-child(2),
+#slide3:checked ~ .navigation label:nth-child(3){
+    background:#00c3ff;
+    box-shadow:0 0 10px #00c3ff;
+}
+
+@media(max-width:768px){
+
+    .menu-icon{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:#111;
+        flex-direction:column;
+        text-align:center;
+        display:none;
+        padding:20px 0;
+        gap:20px;
+        border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    .nav-links a{
+        padding:10px 0;
+        font-size:18px;
+    }
+
+    #menu-toggle:checked ~ .nav-links{
+        display:flex;
+    }
+
+
+    .slider{
+        height:300px;
+    }
+
+    .slide img{
+        height:300px;
+    }
+
+    .product-container{
+        grid-template-columns:1fr;
+    }
+
+    .detail-container{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">Gamers Zone</div>
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">☰</label>
+
+    <div class="nav-links">
+        <a href="index.html.html">Home</a>
+        <a href="slideloginregister.html">Login</a>
+        <a href="kontak.html">Kontak</a>
+    </div>
+</div>
+
+<div class="foto-toko">
+    <img src="gamezone.png" alt="Gamers Zone">
+</div>
+
+<h2 class="featured-title">Featured Product</h2>
+
+<section class="product-container">
+
+    <div class="card">
+        <img src="MSELOG5890447__5.png" alt="Mouse Gaming">
+        <h3>Mouse Gaming</h3>
+        <div class="rating">★★★★★</div>
+        <p>Support 10000HZ</p>
+        <p class="price">Rp 2.560.000</p>
+        <a href="#produk1"><button>Beli</button></a>
+    </div>
+
+    <div class="card">
+        <img src="2022-04-26-image-3.PNG" alt="Monitor Gaming">
+        <h3>Monitor Gaming</h3>
+        <div class="rating">★★★★★</div>
+        <p>MONITOR 500HZ</p>
+        <p class="price">Rp 13.470.000</p>
+        <a href="#produk2"><button>Beli</button></a>
+    </div>
+
+    <div class="card">
+        <img src="keychron-v2-custom-mechanical-keyboard-with-qmk-via-1663401102043.png" alt="Keyboard">
+        <h3>Keyboard</h3>
+        <div class="rating">★★★★★</div>
+        <p>Keyboard Mechanical Bagus</p>
+        <p class="price">Rp 749.000</p>
+        <a href="#produk3"><button>Beli</button></a>
+    </div>
+
+    <div class="card">
+        <img src="ps5-pro-mockup-HD-scaled.png" alt="PS5">
+        <h3>PS5</h3>
+        <div class="rating">★★★★★</div>
+        <p>PS5 1TB</p>
+        <p class="price">Rp 15.470.000</p>
+        <a href="#produk4"><button>Beli</button></a>
+    </div>
+
+    <div class="card">
+        <img src="3d-wireless-headphone-image_1222055-1884.png" alt="Headphone">
+        <h3>Headphone</h3>
+        <div class="rating">★★★★★</div>
+        <p>Suara jernih dan bass kuat</p>
+        <p class="price">Rp 2.000.000</p>
+        <a href="#produk5"><button>Beli</button></a>
+    </div>
+
+    <div class="card">
+        <img src="ps4.png" alt="PS4">
+        <h3>PS4</h3>
+        <div class="rating">★★★★★</div>
+        <p>PS4 1TB</p>
+        <p class="price">Rp 7.049.000</p>
+        <a href="#produk6"><button>Beli</button></a>
+    </div>
+
+</section>
+
+<!-- SLIDER -->
+<div class="slider">
+
+    <input type="radio" name="slide" id="slide1" checked>
+    <input type="radio" name="slide" id="slide2">
+    <input type="radio" name="slide" id="slide3">
+
+    <div class="slides">
+
+        <div class="slide s1">
+            <img src="ps5-pro-mockup-HD-scaled.png" alt="PS5">
+            
+        </div>
+
+        <div class="slide s2">
+            <img src="keychron-v2-custom-mechanical-keyboard-with-qmk-via-1663401102043.png" alt="Keyboard">
+            
+        </div>
+
+        <div class="slide s3">
+            <img src="3d-wireless-headphone-image_1222055-1884.png" alt="Headphone">
+            
+        </div>
+
+    </div>
+
+    <div class="navigation">
+        <label for="slide1"></label>
+        <label for="slide2"></label>
+        <label for="slide3"></label>
+    </div>
+
+</div>
+
+<!-- DETAIL PRODUK -->
+
+<section id="produk1" class="detail-product">
+    <div class="detail-container">
+        <div class="detail-image">
+            <img src="MSELOG5890447__5.png">
+        </div>
+
+        <div class="detail-content">
+            <h2>Mouse Gaming</h2>
+            <div class="detail-price">Rp 2.560.000</div>
+            <p>Mouse gaming premium dengan performa tinggi dan support 10000HZ.</p>
+
+            <ul>
+                <li>RGB Gaming</li>
+                <li>10000HZ Polling Rate</li>
+                <li>Sensor Akurat</li>
+            </ul>
+
+            <a href="#" class="buy-btn">Beli Sekarang</a>
+            <a href="#" class="back-btn">Kembali</a>
+        </div>
+    </div>
+</section>
+
+<section id="produk2" class="detail-product">
+    <div class="detail-container">
+        <div class="detail-image">
+            <img src="2022-04-26-image-3.PNG">
+        </div>
+
+        <div class="detail-content">
+            <h2>Monitor Gaming</h2>
+            <div class="detail-price">Rp 13.470.000</div>
+            <p>Monitor gaming 500HZ dengan kualitas layar ultra smooth.</p>
+
+            <ul>
+                <li>Refresh Rate 500HZ</li>
+                <li>Layar Full HD</li>
+                <li>Response Cepat</li>
+            </ul>
+
+            <a href="#" class="buy-btn">Beli Sekarang</a>
+            <a href="#" class="back-btn">Kembali</a>
+        </div>
+    </div>
+</section>
+
+<section id="produk3" class="detail-product">
+    <div class="detail-container">
+        <div class="detail-image">
+            <img src="keychron-v2-custom-mechanical-keyboard-with-qmk-via-1663401102043.png">
+        </div>
+
+        <div class="detail-content">
+            <h2>Keyboard Gaming</h2>
+            <div class="detail-price">Rp 749.000</div>
+            <p>Keyboard mechanical nyaman untuk gaming dan mengetik.</p>
+
+            <ul>
+                <li>Mechanical Switch</li>
+                <li>RGB LED</li>
+                <li>Nyaman Digunakan</li>
+            </ul>
+
+            <a href="#" class="buy-btn">Beli Sekarang</a>
+            <a href="#" class="back-btn">Kembali</a>
+        </div>
+    </div>
+</section>
+
+<section id="produk4" class="detail-product">
+    <div class="detail-container">
+        <div class="detail-image">
+            <img src="ps5-pro-mockup-HD-scaled.png">
+        </div>
+
+        <div class="detail-content">
+            <h2>PS5</h2>
+            <div class="detail-price">Rp 15.470.000</div>
+            <p>PS5 terbaru dengan performa gaming maksimal.</p>
+
+            <ul>
+                <li>Storage 1TB</li>
+                <li>Support Game Baru</li>
+                <li>Grafik Ultra HD</li>
+            </ul>
+
+            <a href="#" class="buy-btn">Beli Sekarang</a>
+            <a href="#" class="back-btn">Kembali</a>
+        </div>
+    </div>
+</section>
+
+<section id="produk5" class="detail-product">
+    <div class="detail-container">
+        <div class="detail-image">
+            <img src="3d-wireless-headphone-image_1222055-1884.png">
+        </div>
+
+        <div class="detail-content">
+            <h2>Headphone</h2>
+            <div class="detail-price">Rp 2.000.000</div>
+            <p>Headphone gaming dengan suara jernih dan bass kuat.</p>
+
+            <ul>
+                <li>Wireless</li>
+                <li>Noise Cancelling</li>
+                <li>Bass Kuat</li>
+            </ul>
+
+            <a href="#" class="buy-btn">Beli Sekarang</a>
+            <a href="#" class="back-btn">Kembali</a>
+        </div>
+    </div>
+</section>
+
+<section id="produk6" class="detail-product">
+    <div class="detail-container">
+        <div class="detail-image">
+            <img src="ps4.png">
+        </div>
+
+        <div class="detail-content">
+            <h2>PS4</h2>
+            <div class="detail-price">Rp 7.049.000</div>
+            <p>PS4 1TB dengan performa stabil dan game lengkap.</p>
+
+            <ul>
+                <li>Storage 1TB</li>
+                <li>Grafik HD</li>
+                <li>Nyaman Bermain</li>
+            </ul>
+
+            <a href="#" class="buy-btn">Beli Sekarang</a>
+            <a href="#" class="back-btn">Kembali</a>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
+
